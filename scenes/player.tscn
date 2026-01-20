@@ -47,6 +47,7 @@ collision_layer = 2
 script = ExtResource("1_g2els")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+physics_interpolation_mode = 1
 position = Vector2(0, -12)
 sprite_frames = SubResource("SpriteFrames_ws0vm")
 animation = &"idle"
