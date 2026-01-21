@@ -1,0 +1,65 @@
+[gd_scene load_steps=10 format=3 uid="uid://4a1mooe4bv6j"]
+
+[ext_resource type="Texture2D" uid="uid://c8t0q15ejynwc" path="res://Assets/sprites/slime_green.png" id="1_kqn3m"]
+[ext_resource type="Script" uid="uid://bw14lqb3wkhru" path="res://scripts/moving_enemey.gd" id="2_t5jbx"]
+[ext_resource type="PackedScene" uid="uid://clklemm6iweks" path="res://scenes/kill_zone.tscn" id="2_vqql0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5uy6h"]
+atlas = ExtResource("1_kqn3m")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c4w8v"]
+atlas = ExtResource("1_kqn3m")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xwavj"]
+atlas = ExtResource("1_kqn3m")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nenq2"]
+atlas = ExtResource("1_kqn3m")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_md484"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5uy6h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c4w8v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xwavj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nenq2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ipns3"]
+size = Vector2(8, 10)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D"]
+z_index = 1
+position = Vector2(0, -12)
+sprite_frames = SubResource("SpriteFrames_md484")
+autoplay = "default"
+script = ExtResource("2_t5jbx")
+
+[node name="Kill Zone" parent="." instance=ExtResource("2_vqql0")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Kill Zone"]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_ipns3")
+
+[node name="RayCastRight" type="RayCast2D" parent="."]
+position = Vector2(0, 6)
+target_position = Vector2(8, 0)
+
+[node name="RayCastLeft" type="RayCast2D" parent="."]
+position = Vector2(0, 6)
+target_position = Vector2(-8, 0)
