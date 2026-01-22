@@ -1,9 +1,12 @@
 extends CharacterBody2D
 
 
-const SPEED = 130.0
-const JUMP_VELOCITY = -300.0
+var SPEED = 130.0
+var JUMP_VELOCITY = -300.0
 @onready var animated_sprite = $AnimatedSprite2D
+func death():
+	SPEED = 0
+	JUMP_VELOCITY = 0
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
